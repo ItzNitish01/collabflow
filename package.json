@@ -1,0 +1,30 @@
+{
+  "name": "collabflow-saas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CollabFlow - Real-time collaborative project management SaaS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@collabflow/api\" \"npm run dev --workspace=@collabflow/web\"",
+    "dev:api": "npm run dev --workspace=@collabflow/api",
+    "dev:web": "npm run dev --workspace=@collabflow/web",
+    "build": "npm run build --workspace=@collabflow/shared && npm run build --workspace=@collabflow/validation && npm run build --workspace=@collabflow/config && npm run build --workspace=@collabflow/api && npm run build --workspace=@collabflow/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace=@collabflow/api && npm run test --workspace=@collabflow/web",
+    "db:generate": "npm run db:generate --workspace=@collabflow/api",
+    "db:migrate": "npm run db:migrate --workspace=@collabflow/api",
+    "db:seed": "npm run db:seed --workspace=@collabflow/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
